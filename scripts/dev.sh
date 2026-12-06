@@ -7,8 +7,10 @@ set -a; [ -f .env ] && source .env; set +a
 source .venv/bin/activate
 pip install -q -r requirements.txt
 
-docker compose up -d
-until docker compose exec -T db pg_isready -U postgres >/dev/null 2>&1; do sleep 1; done
+if [ -z "$DATABASE_URL" ]; then
+  docker compose up -d
+  until docker compose exec -T db pg_isready -U postgres >/dev/null 2>&1; do sleep 1; done
+fi
 
 [ -d frontend/node_modules ] || (cd frontend && npm install)
 
