@@ -6,7 +6,7 @@ from sqlalchemy import desc, select, text
 from sqlalchemy.orm import Session
 from app import models
 from app.anomaly import find_anomalies
-from app.db import Base, engine, get_db
+from app.db import get_db
 from app.schemas import EventIn
 from app.auth import require_api_key
 
@@ -14,7 +14,7 @@ MAX_PAYLOAD_CHARS = 4000
 DEDUPE_SECONDS = 30
 
 app = FastAPI()
-Base.metadata.create_all(engine)
+
 
 DAILY_SQL = text("""
 SELECT date_trunc('day', occurred_at)::date AS day, endpoint, count(*) AS failures
