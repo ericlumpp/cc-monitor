@@ -5,7 +5,6 @@
 Braze does not record Connected Content failures anywhere you can query. A failed call renders as an empty string, the message goes out anyway, and the error is only visible inside the Liquid at send time. `cc-monitor` is a small proof of concept that makes those failures observable: the message reports its own failure to a REST endpoint, the failures are stored, and a check flags spikes, names what the affected users have in common, and posts to Slack.
 
 ![Dashboard showing a spike banner, failures per day, and the drill-down table](docs/dashboard.png)
--->
 
 ## How it works
 
