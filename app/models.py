@@ -20,3 +20,10 @@ class CCEvent(Base):
     )
 
     __table_args__ = (Index("ix_cc_events_endpoint_time", "endpoint", "occurred_at"),)
+
+class AlertLog(Base):
+    """Last time we alerted for an endpoint, so one spike pings Slack once per cooldown."""
+    __tablename__ = "alert_log"
+
+    endpoint: Mapped[str] = mapped_column(String(256), primary_key=True)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

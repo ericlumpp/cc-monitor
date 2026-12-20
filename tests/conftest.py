@@ -21,7 +21,7 @@ from app.main import app  # noqa: E402
 @pytest.fixture(autouse=True)
 def clean_events():
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE cc_events"))
+        conn.execute(text("TRUNCATE cc_events, alert_log"))
 
 
 @pytest.fixture
