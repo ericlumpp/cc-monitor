@@ -73,7 +73,7 @@ All routes except `/health` need `Authorization: Bearer <CC_MONITOR_API_KEY>`. I
 
 ## Run it locally
 
-You need Python 3.14 (the version CI uses), Node 22 or newer, and a Postgres database. A free [Neon](https://neon.com) project works well. Docker is optional (`docker-compose.yml` starts a local Postgres).
+You need Python 3.14 (the version CI uses), Node 22 or newer, and a Postgres database. A free [Neon](https://neon.com) project works well.
 
 ```bash
 python -m venv .venv
@@ -113,7 +113,6 @@ cd frontend && npm run dev           # terminal 3: dashboard at http://localhost
 
 The simulator sends about 100 background failures spread over the last day, then a 40-failure spike on `/offers` that is about 90% `country = DE`. The spike counts as "the last hour" for about an hour, so rerun the simulator if the banner is missing.
 
-`DATABASE_URL` is optional if you use the bundled Docker Postgres. With `SLACK_WEBHOOK_URL` unset, `check.py` only prints.
 
 ### Slack alerts and cooldown
 
